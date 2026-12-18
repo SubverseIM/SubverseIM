@@ -1,5 +1,9 @@
 name: .NET CI Publish
 
+defaults:
+  run:
+    shell: bash -leo pipefail {0}
+
 on: 
   push:
     tags:
