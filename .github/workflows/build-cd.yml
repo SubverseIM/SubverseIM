@@ -31,22 +31,22 @@ jobs:
     - name: Restore Android signing keys
       run: (echo ${{ secrets.KEYSTORE }} | base64 --decode) > SubverseIM.App/SubverseIM.Android/ChosenFewKey.keystore
     - name: Build & publish SubverseIM.Android
-      run: dotnet publish SubverseIM.App/SubverseIM.Android/SubverseIM.Android.csproj --configuration Release --output /home/tc/publish/android -m:1 -p:AndroidPackageFormat=aab -p:AndroidKeyStore=true -p:AndroidSigningKeyStore=ChosenFewKey.keystore -p:AndroidSigningKeyAlias=ChosenFewKey -p:AndroidSigningStorePass=${{ secrets.KEYSTORE_PASSWORD }} -p:AndroidSigningKeyPass=${{ secrets.KEYSTORE_PASSWORD }}
+      run: dotnet publish SubverseIM.App/SubverseIM.Android/SubverseIM.Android.csproj --configuration Release --output /home/runner/publish/android -m:1 -p:AndroidPackageFormat=aab -p:AndroidKeyStore=true -p:AndroidSigningKeyStore=ChosenFewKey.keystore -p:AndroidSigningKeyAlias=ChosenFewKey -p:AndroidSigningStorePass=${{ secrets.KEYSTORE_PASSWORD }} -p:AndroidSigningKeyPass=${{ secrets.KEYSTORE_PASSWORD }}
     - name: Create new release
       id: gh_release
       uses: ncipollo/release-action@v1
       with:
-        artifacts: "/home/tc/publish/android/com.ChosenFewSoftware.SubverseIM-Signed.apk"
+        artifacts: "/home/runner/publish/android/com.ChosenFewSoftware.SubverseIM-Signed.apk"
         generateReleaseNotes: true
     - name: Create release notes for Google Play
-      run: "mkdir /home/tc/publish/android/whatsnew && (echo Full release notes are available at the link listed below: && echo ${{ steps.gh_release.outputs.html_url }}) > /home/tc/publish/android/whatsnew/whatsnew-en-US"
+      run: "mkdir /home/runner/publish/android/whatsnew && (echo Full release notes are available at the link listed below: && echo ${{ steps.gh_release.outputs.html_url }}) > /home/runner/publish/android/whatsnew/whatsnew-en-US"
     - name: Publish to Google Play
       uses: r0adkll/upload-google-play@v1
       with:
         serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
         packageName: com.ChosenFewSoftware.SubverseIM
-        releaseFiles: "/home/tc/publish/android/com.ChosenFewSoftware.SubverseIM-Signed.aab"
-        whatsNewDirectory: "/home/tc/publish/android/whatsnew"
+        releaseFiles: "/home/runner/publish/android/com.ChosenFewSoftware.SubverseIM-Signed.aab"
+        whatsNewDirectory: "/home/runner/publish/android/whatsnew"
         track: internal
   publish-web:
     name: SubverseIM.Bootstrapper
@@ -60,8 +60,8 @@ jobs:
         submodules: 'recursive'
     - name: Create publish directory
       run: |
-        mkdir -p /home/tc/publish/web
-        touch /home/tc/publish/web/app_offline.htm
+        mkdir -p /home/runner/publish/web
+        touch /home/runner/publish/web/app_offline.htm
     - name: Initial Web deployment
       uses: SamKirkland/FTP-Deploy-Action@v4.3.5
       with:
@@ -70,14 +70,14 @@ jobs:
         password: ${{ secrets.FTP_PASSWORD }}
         protocol: ftps
         security: strict
-        local-dir: /home/tc/publish/web/
+        local-dir: /home/runner/publish/web/
         server-dir: /subverse/
     - name: Cleanup initial Web deployment
-      run: rm -f /home/tc/publish/web/*
+      run: rm -f /home/runner/publish/web/*
     - name: Test SubverseIM.Bootstrapper
       run: dotnet test SubverseIM.Network/SubverseIM.Bootstrapper.Tests/SubverseIM.Bootstrapper.Tests.csproj
     - name: Publish SubverseIM.Bootstrapper
-      run: dotnet publish SubverseIM.Network/SubverseIM.Bootstrapper/SubverseIM.Bootstrapper.csproj --configuration Release --runtime win-x64 --output /home/tc/publish/web -p:PublishReadyToRun=true -m:1
+      run: dotnet publish SubverseIM.Network/SubverseIM.Bootstrapper/SubverseIM.Bootstrapper.csproj --configuration Release --runtime win-x64 --output /home/runner/publish/web -p:PublishReadyToRun=true -m:1
     - name: Final Web deployment
       uses: SamKirkland/FTP-Deploy-Action@v4.3.5
       with:
@@ -86,6 +86,6 @@ jobs:
         password: ${{ secrets.FTP_PASSWORD }}
         protocol: ftps
         security: strict
-        local-dir: /home/tc/publish/web/
+        local-dir: /home/runner/publish/web/
         server-dir: /subverse/
 
