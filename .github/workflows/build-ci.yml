@@ -1,5 +1,9 @@
 name: .NET CI Build
 
+defaults:
+  run:
+    shell: bash -leo pipefail {0}
+
 on:
   push:
     branches: [ "main" ]
@@ -12,17 +16,11 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-
-    container: 
-      image: garretech/android-sdk-image:36.0.0
       
     steps:
     - uses: actions/checkout@v4
       with: 
         submodules: 'recursive'
-    - uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: 10.0.x
     - name: Restore workloads
       run: cd external/Avalonia && dotnet workload restore dirs.proj
     - name: Build Avalonia (local)
@@ -38,9 +36,6 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-
-    container: 
-      image: mcr.microsoft.com/dotnet/sdk:10.0
       
     steps:
     - uses: actions/checkout@v4
@@ -57,17 +52,11 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-    
-    container: 
-      image: garretech/android-sdk-image:36.0.0
       
     steps:
       - uses: actions/checkout@v4
         with: 
           submodules: 'recursive'
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 10.0.x
       - name: Restore workloads
         run: |
           cd external/Avalonia && dotnet workload restore dirs.proj
@@ -77,10 +66,10 @@ jobs:
       - name: Test SubverseIM.App
         run: dotnet test SubverseIM.App/SubverseIM.Headless/SubverseIM.Headless.csproj
       - name: Build & publish SubverseIM.Android
-        run: dotnet publish SubverseIM.App/SubverseIM.Android/SubverseIM.Android.csproj --configuration Release --output /home/tc/publish/android -m:1
+        run: dotnet publish SubverseIM.App/SubverseIM.Android/SubverseIM.Android.csproj --configuration Release --output /home/runner/publish/android -m:1
       - name: Upload .apk artifact
         uses: actions/upload-artifact@v4.6.1
         with:
           name: com.ChosenFewSoftware.SubverseIM-nosig.apk
-          path: /home/tc/publish/android/com.ChosenFewSoftware.SubverseIM.apk
+          path: /home/runner/publish/android/com.ChosenFewSoftware.SubverseIM.apk
       
