@@ -12,17 +12,11 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-
-    container: 
-      image: garretech/android-sdk-image:36.0.0
       
     steps:
     - uses: actions/checkout@v4
       with: 
         submodules: 'recursive'
-    - uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: 10.0.x
     - name: Restore workloads
       run: cd external/Avalonia && dotnet workload restore dirs.proj
     - name: Build Avalonia (local)
@@ -38,9 +32,6 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-
-    container: 
-      image: mcr.microsoft.com/dotnet/sdk:10.0
       
     steps:
     - uses: actions/checkout@v4
@@ -57,17 +48,11 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-    
-    container: 
-      image: garretech/android-sdk-image:36.0.0
       
     steps:
       - uses: actions/checkout@v4
         with: 
           submodules: 'recursive'
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 10.0.x
       - name: Restore workloads
         run: |
           cd external/Avalonia && dotnet workload restore dirs.proj
