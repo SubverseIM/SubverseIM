@@ -68,12 +68,12 @@ public class IntegrationTests
     public async Task Post_SynchonizeNodesReturnsSuccessAndJson()
     {
         var client = _factory.CreateClient();
+        using var publicKeyStream = new MemoryStream();
+        using var privateKeyStream = new MemoryStream();
 
         EncryptionKeys myKeys;
         SubversePeerId myPeerId;
         using (var pgp = new PGP())
-        using (var publicKeyStream = new MemoryStream())
-        using (var privateKeyStream = new MemoryStream())
         {
             await pgp.GenerateKeyAsync(publicKeyStream, privateKeyStream, password: "#FreeTheInternet");
             publicKeyStream.Position = 0;
@@ -103,12 +103,12 @@ public class IntegrationTests
     public async Task Post_SubmitDeviceTokenReturnsSuccessAndJson()
     {
         var client = _factory.CreateClient();
+        using var publicKeyStream = new MemoryStream();
+        using var privateKeyStream = new MemoryStream();
 
         EncryptionKeys myKeys;
         SubversePeerId myPeerId;
         using (var pgp = new PGP())
-        using (var publicKeyStream = new MemoryStream())
-        using (var privateKeyStream = new MemoryStream())
         {
             await pgp.GenerateKeyAsync(publicKeyStream, privateKeyStream, password: "#FreeTheInternet");
             publicKeyStream.Position = 0;

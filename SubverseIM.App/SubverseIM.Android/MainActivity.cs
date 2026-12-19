@@ -86,7 +86,6 @@ public class MainActivity : AvaloniaMainActivity, ILauncherService
     protected override async void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
-        Platform.Init(this, savedInstanceState);
 
         Application? app = Application as Application;
         serviceManager = app?.ServiceManager;

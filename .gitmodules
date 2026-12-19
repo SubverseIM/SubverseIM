@@ -10,3 +10,6 @@
 [submodule "apns-dotnet"]
 	path = external/apns-dotnet
 	url = https://github.com/SubverseIM/apns-dotnet.git
+[submodule "external/Avalonia.Headless.Integrations"]
+	path = external/Avalonia.Headless.Integrations
+	url = https://github.com/SubverseIM/Avalonia.Headless.Integrations.git
