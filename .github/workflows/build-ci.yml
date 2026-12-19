@@ -32,7 +32,7 @@ jobs:
     - name: Build SubverseIM.App
       run: dotnet build SubverseIM.App/SubverseIM.Headless/SubverseIM.Headless.csproj --no-restore
     - name: Test SubverseIM.App
-      run: dotnet test SubverseIM.App/SubverseIM.Headless/SubverseIM.Headless.csproj --no-build
+      run: dotnet run --project SubverseIM.App/SubverseIM.Headless/SubverseIM.Headless.csproj --no-build
   test-web:
     name: SubverseIM.Bootstrapper
     runs-on: self-hosted
@@ -48,7 +48,7 @@ jobs:
     - name: Build SubverseIM.Bootstrapper
       run: dotnet build SubverseIM.Network/SubverseIM.Bootstrapper.Tests/SubverseIM.Bootstrapper.Tests.csproj --no-restore
     - name: Test SubverseIM.Bootstrapper
-      run: dotnet test SubverseIM.Network/SubverseIM.Bootstrapper.Tests/SubverseIM.Bootstrapper.Tests.csproj --no-build
+      run: dotnet run --project SubverseIM.Network/SubverseIM.Bootstrapper.Tests/SubverseIM.Bootstrapper.Tests.csproj --no-build
   build-app:
     name: SubverseIM.Android
     runs-on: self-hosted
@@ -66,9 +66,9 @@ jobs:
       - name: Build Avalonia (local)
         run: cd external/Avalonia && ./build.sh BuildToNuGetCache --configuration Release
       - name: Build Avalonia.Headless (local)
-        run: cd external/Avalonia.Headless.Integrations && ./build.sh CopyPackagesToNuGetCache --configuration Debug
+        run: cd external/Avalonia.Headless.Integrations && ./build.sh CopyPackagesToNuGetCache --configuration Release
       - name: Test SubverseIM.App
-        run: dotnet test SubverseIM.App/SubverseIM.Headless/SubverseIM.Headless.csproj
+        run: dotnet run --project SubverseIM.App/SubverseIM.Headless/SubverseIM.Headless.csproj --configuration Release
       - name: Build & publish SubverseIM.Android
         run: dotnet publish SubverseIM.App/SubverseIM.Android/SubverseIM.Android.csproj --configuration Release --output /home/runner/publish/android -m:1
       - name: Upload .apk artifact
