@@ -27,7 +27,7 @@ jobs:
     - name: Build Avalonia (local)
       run: cd external/Avalonia && ./build.sh BuildToNuGetCache
     - name: Build Avalonia.Headless (local)
-      run: cd external/Avalonia.Headless.Integrations && ./build.sh BuildToNuGetCache --configuration Debug
+      run: cd external/Avalonia.Headless.Integrations && ./build.sh CopyPackagesToNuGetCache --configuration Debug
     - name: Test SubverseIM.App
       run: dotnet test SubverseIM.App/SubverseIM.Headless/SubverseIM.Headless.csproj
     - name: Restore Android signing keys
