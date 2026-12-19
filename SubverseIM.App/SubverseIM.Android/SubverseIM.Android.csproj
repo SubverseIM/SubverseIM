@@ -16,8 +16,8 @@
 
 	<ItemGroup>
 		<PackageReference Include="Avalonia.Android" Version="$(AvaloniaVersion)" />
-		<PackageReference Include="Plugin.InAppBilling" Version="10.0.0" />
-		<PackageReference Include="Microsoft.Maui.Essentials" Version="10.0.90" />
+		<PackageReference Include="Plugin.InAppBilling" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Maui.Essentials" Version="11.0.20" />
 		<PackageReference Include="Xamarin.AndroidX.Biometric" Version="1.1.0.33" />
 	</ItemGroup>
 

@@ -26,24 +26,20 @@
 
 	<ItemGroup>
 		<PackageReference Include="Avalonia.iOS" Version="$(AvaloniaVersion)" />
-		<PackageReference Include="Plugin.InAppBilling" Version="10.0.0" />
+		<PackageReference Include="Plugin.InAppBilling" Version="11.0.1" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<CustomEntitlements Include="aps-environment" Type="String" Value="development"
-			Condition="'$(Configuration)' != 'Release'" />
-		<CustomEntitlements Include="aps-environment" Type="String" Value="production"
-			Condition="'$(Configuration)' == 'Release'" />
+		<CustomEntitlements Include="aps-environment" Type="String" Value="development" Condition="'$(Configuration)' != 'Release'" />
+		<CustomEntitlements Include="aps-environment" Type="String" Value="production" Condition="'$(Configuration)' == 'Release'" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference
-			Include="..\SubverseIM.iOS.NotificationServiceExtension\SubverseIM.iOS.NotificationServiceExtension.csproj">
+		<ProjectReference Include="..\SubverseIM.iOS.NotificationServiceExtension\SubverseIM.iOS.NotificationServiceExtension.csproj">
 			<IsAppExtension>true</IsAppExtension>
 			<IsWatchExtension>false</IsWatchExtension>
 		</ProjectReference>
-		<ProjectReference
-			Include="..\..\external\monotorrent\src\MonoTorrent.Client\MonoTorrent.Client.csproj" />
+		<ProjectReference Include="..\..\external\monotorrent\src\MonoTorrent.Client\MonoTorrent.Client.csproj" />
 		<ProjectReference Include="..\SubverseIM\SubverseIM.csproj" />
 		<ProjectReference Include="..\..\SubverseIM.Core\SubverseIM.Core.csproj" />
 	</ItemGroup>
