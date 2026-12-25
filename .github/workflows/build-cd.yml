@@ -22,8 +22,8 @@ jobs:
         submodules: 'recursive'
     - name: Restore workloads
       run: |
-        cd external/Avalonia && dotnet workload restore dirs.proj
-        cd ../.. && dotnet workload restore SubverseIM.App/SubverseIM.Android/SubverseIM.Android.csproj
+        cd external/Avalonia && dotnet workload restore dirs.proj --temp-dir ~/tmp
+        cd ../.. && dotnet workload restore SubverseIM.App/SubverseIM.Android/SubverseIM.Android.csproj --temp-dir ~/tmp
     - name: Build Avalonia (local)
       run: cd external/Avalonia && ./build.sh BuildToNuGetCache
     - name: Build Avalonia.Headless (local)

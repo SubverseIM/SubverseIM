@@ -22,7 +22,7 @@ jobs:
       with: 
         submodules: 'recursive'
     - name: Restore workloads
-      run: cd external/Avalonia && dotnet workload restore dirs.proj
+      run: cd external/Avalonia && dotnet workload restore dirs.proj --temp-dir ~/tmp
     - name: Build Avalonia (local)
       run: cd external/Avalonia && ./build.sh BuildToNuGetCache --configuration Debug
     - name: Build Avalonia.Headless (local)
@@ -61,8 +61,8 @@ jobs:
           submodules: 'recursive'
       - name: Restore workloads
         run: |
-          cd external/Avalonia && dotnet workload restore dirs.proj
-          cd ../.. && dotnet workload restore SubverseIM.App/SubverseIM.Android/SubverseIM.Android.csproj
+          cd external/Avalonia && dotnet workload restore dirs.proj --temp-dir ~/tmp
+          cd ../.. && dotnet workload restore SubverseIM.App/SubverseIM.Android/SubverseIM.Android.csproj --temp-dir ~/tmp
       - name: Build Avalonia (local)
         run: cd external/Avalonia && ./build.sh BuildToNuGetCache --configuration Release
       - name: Build Avalonia.Headless (local)
