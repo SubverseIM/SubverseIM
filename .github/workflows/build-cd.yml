@@ -15,9 +15,7 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: write
-    env:
-      GITHUB_RUN_NUMBER: null
-      GITHUB_REF_NAME: null
+
     steps:
     - uses: actions/checkout@v4
       with: 
@@ -29,7 +27,7 @@ jobs:
     - name: Build Avalonia (local)
       run: cd external/Avalonia && ./build.sh BuildToNuGetCache
     - name: Build Avalonia.Headless (local)
-      run: cd external/Avalonia.Headless.Integrations && ./build.sh CopyPackagesToNuGetCache --configuration Debug
+      run: cd external/Avalonia.Headless.Integrations && unset GITHUB_RUN_NUMBER && ./build.sh CopyPackagesToNuGetCache --configuration Debug
     - name: Test SubverseIM.App
       run: dotnet test SubverseIM.App/SubverseIM.Headless/SubverseIM.Headless.csproj
     - name: Restore Android signing keys
