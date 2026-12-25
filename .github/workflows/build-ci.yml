@@ -16,7 +16,8 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-      
+    env:
+      NUKE_HOST: Terminal
     steps:
     - uses: actions/checkout@v4
       with: 
@@ -38,7 +39,8 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-      
+    env:
+      NUKE_HOST: Terminal 
     steps:
     - uses: actions/checkout@v4
       with: 
@@ -54,7 +56,8 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-      
+    env:
+      NUKE_HOST: Terminal
     steps:
       - uses: actions/checkout@v4
         with: 
