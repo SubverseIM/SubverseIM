@@ -17,7 +17,8 @@ jobs:
     permissions:
       contents: read
     env:
-      NUKE_HOST: Terminal
+      GITHUB_RUN_NUMBER: null
+      GITHUB_REF_NAME: null
     steps:
     - uses: actions/checkout@v4
       with: 
