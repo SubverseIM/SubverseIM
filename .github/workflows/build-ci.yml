@@ -16,17 +16,17 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-      
+
     steps:
     - uses: actions/checkout@v4
       with: 
         submodules: 'recursive'
     - name: Restore workloads
-      run: cd external/Avalonia && dotnet workload restore dirs.proj
+      run: cd external/Avalonia && dotnet workload restore dirs.proj --temp-dir ~/tmp
     - name: Build Avalonia (local)
       run: cd external/Avalonia && ./build.sh BuildToNuGetCache --configuration Debug
     - name: Build Avalonia.Headless (local)
-      run: cd external/Avalonia.Headless.Integrations && ./build.sh CopyPackagesToNuGetCache --configuration Debug
+      run: cd external/Avalonia.Headless.Integrations && unset GITHUB_RUN_NUMBER && ./build.sh CopyPackagesToNuGetCache --configuration Debug
     - name: Restore dependencies
       run: dotnet restore SubverseIM.App/SubverseIM.Headless/SubverseIM.Headless.csproj
     - name: Build SubverseIM.App
@@ -38,7 +38,7 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-      
+    
     steps:
     - uses: actions/checkout@v4
       with: 
@@ -54,19 +54,19 @@ jobs:
     runs-on: self-hosted
     permissions:
       contents: read
-      
+
     steps:
       - uses: actions/checkout@v4
         with: 
           submodules: 'recursive'
       - name: Restore workloads
         run: |
-          cd external/Avalonia && dotnet workload restore dirs.proj
-          cd ../.. && dotnet workload restore SubverseIM.App/SubverseIM.Android/SubverseIM.Android.csproj
+          cd external/Avalonia && dotnet workload restore dirs.proj --temp-dir ~/tmp
+          cd ../.. && dotnet workload restore SubverseIM.App/SubverseIM.Android/SubverseIM.Android.csproj --temp-dir ~/tmp
       - name: Build Avalonia (local)
         run: cd external/Avalonia && ./build.sh BuildToNuGetCache --configuration Release
       - name: Build Avalonia.Headless (local)
-        run: cd external/Avalonia.Headless.Integrations && ./build.sh CopyPackagesToNuGetCache --configuration Debug
+        run: cd external/Avalonia.Headless.Integrations && unset GITHUB_RUN_NUMBER && ./build.sh CopyPackagesToNuGetCache --configuration Debug
       - name: Test SubverseIM.App
         run: dotnet test SubverseIM.App/SubverseIM.Headless/SubverseIM.Headless.csproj
       - name: Build & publish SubverseIM.Android
