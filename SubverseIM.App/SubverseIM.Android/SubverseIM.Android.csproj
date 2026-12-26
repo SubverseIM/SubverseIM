@@ -10,6 +10,11 @@
 		<SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+  		<RunAOTCompilation>false</RunAOTCompilation>
+  		<AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+	</PropertyGroup>
+
 	<ItemGroup>
 	  <None Remove="Icon.png" />
 	</ItemGroup>
