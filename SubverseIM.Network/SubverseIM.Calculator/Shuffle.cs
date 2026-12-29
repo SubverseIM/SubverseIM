@@ -1,9 +1,11 @@
 
+using System.Runtime.CompilerServices;
+
 namespace SubverseIM.Calculator;
 
 public static class EnumerableExtensions
 {
-    private double TinyWThreshold = 7.450580596923828125e-9; // Math.ScaleB(1.0, -27)
+    private const double TinyWThreshold = 7.450580596923828125e-9; // Math.ScaleB(1.0, -27)
     private const double TwoPowMinus53 = 1.11022302462515654042e-16; // Math.ScaleB(1.0, -53)
 
 
@@ -15,40 +17,42 @@ public static class EnumerableExtensions
         return ((rng.NextInt64() >> 10) + 0.5) * TwoPowMinus53;
     }
 
-    public static T[] LShuffle<T>(this IEnumerable<T> source, Random rng, long inCount, out long outCount)
+    public static Memory<T> Shuffle<T>(this IEnumerable<T> source, Memory<T> reservoir, Random? rng = null)
     {
-        T[] arr = new T[inCount];
-        IEnumerator<T> iter = source.GetEnumerator();
+        rng ??= Random.Shared;
 
-        bool flag = iter.MoveNext();
-        for (outCount = 0; flag && outCount < arr.Length; L++)
+        IEnumerator<T> iter = source.GetEnumerator();
+        int count; bool flag = iter.MoveNext();
+        for (count = 0; flag && count < reservoir.Length; count++)
         {
-            arr[outCount] = iter.Current;
+            reservoir.Span[count] = iter.Current;
             flag = iter.MoveNext();
         }
 
-        Random rng = new();
-        double invK = 1.0 / inCount;
+        double invK = 1.0 / count;
         double w = Math.Exp(Math.Log(NextOpenUniform(rng)) * invK);
         while (flag && w > 0.0)
         {
-            double denom = w < TinyWThreshold ? -w : double.Log1p(-w);
+            double denom = w < TinyWThreshold ? -w : double.LogP1(-w);
             double rawSkip = Math.Floor(Math.Log(NextOpenUniform(rng)) / denom);
-            if (rawSkip >= long.MaxValue)
+            if (rawSkip > long.MaxValue)
             {
                 break;
             }
 
-            for (long i = 0; flag && i < skipN; i++)
+            long skip = (long)rawSkip;
+            for (long i = 0; flag && i < skip; i++)
             {
                 flag = iter.MoveNext();
             }
 
             if (flag)
             {
-                arr[rng.Next(inCount)] = enumerator.Current;
+                reservoir.Span[rng.Next(count)] = iter.Current;
                 w *= Math.Exp(Math.Log(NextOpenUniform(rng)) * invK);
             }
         }
+
+        return reservoir[..count];
     }
 }
