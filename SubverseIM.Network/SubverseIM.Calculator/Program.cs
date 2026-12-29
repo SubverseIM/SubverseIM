@@ -44,33 +44,6 @@ Parallel.For(MIN_N, MAX_N + 1, N =>
 
     Parallel.For(MIN_K, MAX_K + 1, K =>
     {
-        int L; ulong[] V = new ulong[1 << 24];
-        IEnumerator<ulong> I = PermuteBits(N * N, K).GetEnumerator();
-
-        bool flag = I.MoveNext();
-        for (L = 0; flag && L < V.Length; L++)
-        {
-            V[L] = I.Current;
-            flag = I.MoveNext();
-        }
-
-        Random rng = new();
-        float W = MathF.Exp(MathF.Log(rng.NextSingle()) / L);
-        while (flag)
-        {
-            float skipN = MathF.Floor(MathF.Log(rng.NextSingle()) / float.LogP1(-W)) + 1f;
-            for (int i = 0; flag && i < skipN; i++)
-            {
-                flag = I.MoveNext();
-            }
-
-            if (flag)
-            {
-                V[rng.Next(L)] = I.Current;
-                W *= MathF.Exp(MathF.Log(rng.NextSingle()) / L);
-            }
-        }
-
         long totalPopCount = 0, totalPermCount = 0;
         Parallel.For(0, L, i =>
         {
