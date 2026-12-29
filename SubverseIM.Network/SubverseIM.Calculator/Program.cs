@@ -46,11 +46,12 @@ Parallel.For(MIN_N, MAX_N + 1, N =>
     {
         Random rng = new();
         long totalPopCount = 0, totalPermCount = 0;
-
-        IEnumerable<ulong> V = PermuteBits(rng, N * N, K);
-        Parallel.ForEach(V.Take(1 << 24), v =>
+        ulong[] V = PermuteBits(rng, N * N, K)
+            .Take(1 << 24)
+            .ToArray();
+        Parallel.For(0, V.Length, i =>
         {
-            BitMatrix A = new(N, v);
+            BitMatrix A = new(N, V[i]);
             BitMatrix R_n = BitMatrix.Warshall(A);
             
             Interlocked.Add(ref totalPopCount, BitOperations.PopCount(R_n.Bits & ~ident));
