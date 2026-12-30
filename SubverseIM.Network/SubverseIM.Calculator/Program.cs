@@ -1,4 +1,4 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿
 using SubverseIM.Calculator;
 using System.Numerics;
 
