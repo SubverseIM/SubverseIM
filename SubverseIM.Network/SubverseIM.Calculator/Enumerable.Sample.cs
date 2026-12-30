@@ -34,7 +34,7 @@ public static partial class EnumerableExtensions
         while (flag && w > 0.0)
         {
             double denom = w < TinyWThreshold ? -w : double.LogP1(-w);
-            double rawSkip = Math.Floor(Math.Log(NextOpenUniform(rng)) / denom);
+            double rawSkip = Math.Floor(Math.Log(NextOpenUniform(rng)) / denom) + 1;
             if (rawSkip > long.MaxValue)
             {
                 break;
