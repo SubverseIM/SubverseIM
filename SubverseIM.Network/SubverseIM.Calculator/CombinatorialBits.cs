@@ -1,4 +1,7 @@
-﻿using System.Numerics;
+﻿
+using System.Numerics;
+
+namespace SubverseIM.Calculator;
 
 public static class CombinatorialBits
 {

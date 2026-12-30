@@ -1,4 +1,4 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿
 using SubverseIM.Calculator;
 using System.Numerics;
 
@@ -26,7 +26,7 @@ Parallel.For(MIN_N, MAX_N + 1, N =>
         if (K > N * N) return;
 
         IEnumerable<ulong> permuteBits = new PermuteBitsEnumerable(N * N, K, ident);
-        ReadOnlyMemory<ulong> V = permuteBits.Shuffle(new ulong[1 << 24], new());
+        ReadOnlyMemory<ulong> V = permuteBits.Sample(new ulong[1 << 24], new());
 
         long totalPopCount = 0, totalPermCount = 0;
         Parallel.For(0, V.Length, i =>

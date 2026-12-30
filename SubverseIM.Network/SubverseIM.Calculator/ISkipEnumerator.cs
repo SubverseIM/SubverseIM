@@ -1,7 +1,7 @@
-﻿namespace SubverseIM.Calculator
+﻿
+namespace SubverseIM.Calculator;
+
+internal interface ISkipEnumerator<T> : IEnumerator<T>
 {
-    internal interface ISkipEnumerator<T> : IEnumerator<T>
-    {
-        bool Skip(long count);
-    }
+    bool Skip(long count);
 }

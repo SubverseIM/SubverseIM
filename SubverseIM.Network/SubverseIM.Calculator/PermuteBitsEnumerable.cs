@@ -1,7 +1,9 @@
-﻿using SubverseIM.Calculator;
+﻿
 using System.Collections;
 using System.Numerics;
 using System.Runtime.Intrinsics.X86;
+
+namespace SubverseIM.Calculator;
 
 public sealed class PermuteBitsEnumerable : IEnumerable<ulong>
 {
