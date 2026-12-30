@@ -3,7 +3,7 @@ using SubverseIM.Calculator;
 using System.Numerics;
 
 const int MIN_N = 2, MAX_N = 8;
-const int MIN_K = 1, MAX_K = 16;
+const int MIN_K = 1, MAX_K = 64;
 
 using StreamWriter writer = File.CreateText("results.csv");
 writer.AutoFlush = true;
@@ -21,39 +21,19 @@ WriteLine("  N,  K, P(N:K)");
 Parallel.For(MIN_N, MAX_N + 1, N =>
 {
     ulong ident = BitMatrix.Identity(N).Bits;
-    IEnumerable<ulong> PermuteBits(Random rng, int M, int K)
-    {
-        if (K == 0)
-        {
-            yield return 0UL;
-            yield break;
-        }
-
-        for (int i = K - 1; i < M; i++)
-        {
-            foreach (ulong v in PermuteBits(rng, i, K - 1).OrderBy(v => rng.Next()))
-            {
-                ulong r = (1UL << i) | v;
-                if ((r & ident) == 0)
-                {
-                    yield return r;
-                }
-            }
-        }
-    }
-
     Parallel.For(MIN_K, MAX_K + 1, K =>
     {
-        Random rng = new();
+        if (K > N * N) return;
+
+        IEnumerable<ulong> permuteBits = new PermuteBitsEnumerable(N * N, K, ident);
+        ReadOnlyMemory<ulong> V = permuteBits.Shuffle(new ulong[1 << 24], new());
+
         long totalPopCount = 0, totalPermCount = 0;
-        ulong[] V = PermuteBits(rng, N * N, K)
-            .Take(1 << 24)
-            .ToArray();
         Parallel.For(0, V.Length, i =>
         {
-            BitMatrix A = new(N, V[i]);
+            BitMatrix A = new(N, V.Span[i]);
             BitMatrix R_n = BitMatrix.Warshall(A);
-            
+
             Interlocked.Add(ref totalPopCount, BitOperations.PopCount(R_n.Bits & ~ident));
             Interlocked.Increment(ref totalPermCount);
         });
