@@ -29,20 +29,23 @@ public static partial class EnumerableExtensions
             flag = enumerator.MoveNext();
         }
 
-        double invK = 1.0 / count;
-        double w = Math.Exp(Math.Log(NextOpenUniform(rng)) * invK);
-        while (flag && w > 0.0)
+        if (flag)
         {
-            double denom = w < TinyWThreshold ? -w : double.LogP1(-w);
-            double rawSkip = Math.Floor(Math.Log(NextOpenUniform(rng)) / denom) + 1;
-            if (rawSkip > long.MaxValue)
+            double invK = 1.0 / count;
+            double w = Math.Exp(Math.Log(NextOpenUniform(rng)) * invK);
+            while (w > 0.0)
             {
-                break;
-            }
-            else if (flag = enumerator.Skip((long)rawSkip))
-            {
-                reservoir.Span[rng.Next(count)] = enumerator.Current;
-                w *= Math.Exp(Math.Log(NextOpenUniform(rng)) * invK);
+                double denom = w < TinyWThreshold ? -w : double.LogP1(-w);
+                double rawSkip = Math.Floor(Math.Log(NextOpenUniform(rng)) / denom) + 1;
+                if (rawSkip > long.MaxValue || !enumerator.Skip((long)rawSkip))
+                {
+                    break;
+                }
+                else
+                {
+                    reservoir.Span[rng.Next(count)] = enumerator.Current;
+                    w *= Math.Exp(Math.Log(NextOpenUniform(rng)) * invK);
+                }
             }
         }
 
