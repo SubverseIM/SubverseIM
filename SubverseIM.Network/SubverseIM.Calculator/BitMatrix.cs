@@ -8,13 +8,13 @@ namespace SubverseIM.Calculator
 
         private ulong _bits;
 
-        public BitMatrix(int N, ulong bits) 
+        public BitMatrix(int N, ulong bits)
         {
             _N = N;
             _bits = bits;
         }
 
-        private ulong _mask(int row, int col) 
+        private ulong _mask(int row, int col)
         {
             if (row >= _N || row < 0)
                 throw new ArgumentOutOfRangeException(nameof(row));
@@ -29,11 +29,16 @@ namespace SubverseIM.Calculator
 
         public ulong Bits => _bits;
 
-        public int this[int row, int col] 
+        public int this[int row, int col]
         {
             get => BitOperations.PopCount(_bits & _mask(row, col));
-            set => _bits = (_bits & ~_mask(row, col)) | (ulong)
-                Math.Clamp(value, 0, 1) * _mask(row, col);
+            set
+            {
+                ulong mask = _mask(row, col);
+                _bits = (_bits & ~mask) | (mask & 
+                    ~((ulong)Math.Clamp(value, 0, 1) - 1UL)
+                    );
+            }
         }
 
         public static BitMatrix Identity(int N)
@@ -49,7 +54,7 @@ namespace SubverseIM.Calculator
         public static BitMatrix Warshall(BitMatrix A)
         {
             BitMatrix R_n = A;
-            for (int k = 0; k < R_n.N; k++) 
+            for (int k = 0; k < R_n.N; k++)
             {
                 for (int i = 0; i < R_n.N; i++)
                 {
