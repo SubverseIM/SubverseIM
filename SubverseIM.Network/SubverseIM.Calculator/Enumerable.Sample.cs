@@ -17,11 +17,11 @@ public static partial class EnumerableExtensions
         return ((rng.NextInt64() >> 10) + 0.5) * TwoPowMinus53;
     }
 
-    public static Memory<T> Shuffle<T>(this IEnumerable<T> source, Memory<T> reservoir, Random? rng = null)
+    public static Memory<T> Sample<T>(this IEnumerable<T> source, Memory<T> reservoir, Random? rng = null)
     {
         rng ??= Random.Shared;
-
         IEnumerator<T> enumerator = source.GetEnumerator();
+
         int count; bool flag = enumerator.MoveNext();
         for (count = 0; flag && count < reservoir.Length; count++)
         {
@@ -35,13 +35,11 @@ public static partial class EnumerableExtensions
         {
             double denom = w < TinyWThreshold ? -w : double.LogP1(-w);
             double rawSkip = Math.Floor(Math.Log(NextOpenUniform(rng)) / denom);
-            if (rawSkip >= long.MaxValue)
+            if (rawSkip > long.MaxValue)
             {
                 break;
             }
-
-            flag = enumerator.Skip((long)rawSkip);
-            if (flag)
+            else if (flag = enumerator.Skip((long)rawSkip))
             {
                 reservoir.Span[rng.Next(count)] = enumerator.Current;
                 w *= Math.Exp(Math.Log(NextOpenUniform(rng)) * invK);
