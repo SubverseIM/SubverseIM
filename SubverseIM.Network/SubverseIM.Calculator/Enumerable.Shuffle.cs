@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SubverseIM.Calculator;
 
-public static class EnumerableExtensions
+public static partial class EnumerableExtensions
 {
     private const double TinyWThreshold = 7.450580596923828125e-9; // Math.ScaleB(1.0, -27)
     private const double TwoPowMinus53 = 1.11022302462515654042e-16; // Math.ScaleB(1.0, -53)
@@ -21,12 +21,12 @@ public static class EnumerableExtensions
     {
         rng ??= Random.Shared;
 
-        IEnumerator<T> iter = source.GetEnumerator();
-        int count; bool flag = iter.MoveNext();
+        IEnumerator<T> enumerator = source.GetEnumerator();
+        int count; bool flag = enumerator.MoveNext();
         for (count = 0; flag && count < reservoir.Length; count++)
         {
-            reservoir.Span[count] = iter.Current;
-            flag = iter.MoveNext();
+            reservoir.Span[count] = enumerator.Current;
+            flag = enumerator.MoveNext();
         }
 
         double invK = 1.0 / count;
@@ -35,20 +35,15 @@ public static class EnumerableExtensions
         {
             double denom = w < TinyWThreshold ? -w : double.LogP1(-w);
             double rawSkip = Math.Floor(Math.Log(NextOpenUniform(rng)) / denom);
-            if (rawSkip > long.MaxValue)
+            if (rawSkip >= long.MaxValue)
             {
                 break;
             }
 
-            long skip = (long)rawSkip;
-            for (long i = 0; flag && i < skip; i++)
-            {
-                flag = iter.MoveNext();
-            }
-
+            flag = enumerator.Skip((long)rawSkip);
             if (flag)
             {
-                reservoir.Span[rng.Next(count)] = iter.Current;
+                reservoir.Span[rng.Next(count)] = enumerator.Current;
                 w *= Math.Exp(Math.Log(NextOpenUniform(rng)) * invK);
             }
         }
