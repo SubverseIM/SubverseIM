@@ -23,7 +23,7 @@ Parallel.For(MIN_N, MAX_N + 1, N =>
     ulong ident = BitMatrix.Identity(N).Bits;
     Parallel.For(MIN_K, MAX_K + 1, K =>
     {
-        if (N * N > K) return;
+        if (K > N * N) return;
 
         IEnumerable<ulong> permuteBits = new PermuteBitsEnumerable(N * N, K, ident);
         ReadOnlyMemory<ulong> V = permuteBits.Shuffle(new ulong[1 << 24], new());
