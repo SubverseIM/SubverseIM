@@ -3,7 +3,6 @@ using SubverseIM.Calculator;
 using System.Numerics;
 
 const int MIN_N = 2, MAX_N = 8;
-const int MIN_K = 1, MAX_K = 64;
 
 using StreamWriter writer = File.CreateText("results.csv");
 writer.AutoFlush = true;
@@ -21,10 +20,8 @@ WriteLine("  N,  K, P(N:K)");
 Parallel.For(MIN_N, MAX_N + 1, N =>
 {
     ulong ident = BitMatrix.Identity(N).Bits;
-    Parallel.For(MIN_K, MAX_K + 1, K =>
+    Parallel.For(1, N * (N - 1) + 1, K =>
     {
-        if (K > N * (N - 1)) return;
-
         IEnumerable<ulong> permuteBits = new PermuteBitsEnumerable(N * N, K, ident);
         ReadOnlyMemory<ulong> V = permuteBits.Sample(new ulong[1 << 24], new());
 
