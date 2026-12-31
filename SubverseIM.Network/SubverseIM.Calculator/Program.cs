@@ -2,7 +2,7 @@
 using SubverseIM.Calculator;
 using System.Numerics;
 
-const int MIN_N = 2, MAX_N = 8;
+const int MIN_N = 2, MAX_N = 8, SAMPLE_LEN = 1 << 24;
 
 using StreamWriter writer = File.CreateText("results.csv");
 writer.AutoFlush = true;
@@ -23,19 +23,19 @@ Parallel.For(MIN_N, MAX_N + 1, N =>
     Parallel.For(1, N * (N - 1) + 1, K =>
     {
         IEnumerable<ulong> permuteBits = new PermuteBitsEnumerable(N * N, K, ident);
-        ReadOnlyMemory<ulong> V = permuteBits.Sample(new ulong[1 << 24], new());
+        ReadOnlyMemory<ulong> V = permuteBits.Sample(new ulong[SAMPLE_LEN], new());
 
-        long totalPopCount = 0, totalPermCount = 0;
+        long totalPopCount = 0;
         Parallel.For(0, V.Length, i =>
         {
             BitMatrix A = new(N, V.Span[i]);
             BitMatrix R_n = BitMatrix.Warshall(A);
-
-            Interlocked.Add(ref totalPopCount, BitOperations.PopCount(R_n.Bits & ~ident));
-            Interlocked.Increment(ref totalPermCount);
+            Interlocked.Add(ref totalPopCount,
+                BitOperations.PopCount(R_n.Bits & ~ident)
+                );
         });
 
-        double P = totalPopCount / (double)(totalPermCount * N * (N - 1));
+        double P = totalPopCount / (double)(V.Length * N * (N - 1));
         WriteLine($"{N,3},{K,3},{P,7:F3}");
     });
 });
