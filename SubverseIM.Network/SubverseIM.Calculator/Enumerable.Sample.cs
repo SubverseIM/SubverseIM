@@ -20,7 +20,7 @@ public static partial class EnumerableExtensions
     public static Memory<T> Sample<T>(this IEnumerable<T> source, Memory<T> reservoir, Random? rng = null)
     {
         rng ??= Random.Shared;
-        IEnumerator<T> enumerator = source.GetEnumerator();
+        using IEnumerator<T> enumerator = source.GetEnumerator();
 
         int count; bool flag = enumerator.MoveNext();
         for (count = 0; flag && count < reservoir.Length; count++)
