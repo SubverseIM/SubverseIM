@@ -1,11 +1,13 @@
 ﻿
+using System.Collections;
+
 namespace SubverseIM.Calculator;
 
 public static partial class EnumeratorExtensions
 {
-    public static bool Skip<T>(this IEnumerator<T> enumerator, long count)
+    public static bool Skip(this IEnumerator enumerator, long count)
     {
-        if (enumerator is ISkipEnumerator<T> skipEnumerator)
+        if (enumerator is ISkipEnumerator skipEnumerator)
         {
             return skipEnumerator.Skip(count);
         }
