@@ -5,7 +5,7 @@ using System.Runtime.Intrinsics.X86;
 
 namespace SubverseIM.Calculator;
 
-public sealed class PermuteBitsEnumerable : IEnumerable<ulong>
+internal sealed class PermuteBitsEnumerable : IEnumerable<ulong>
 {
     private readonly int _freeCount;
     private readonly int _k;
@@ -37,12 +37,10 @@ public sealed class PermuteBitsEnumerable : IEnumerable<ulong>
     }
 
     public long TotalCount => CombinatorialBits.Choose(_freeCount, _k);
-
-    public Enumerator GetEnumerator() => new(this);
-    IEnumerator<ulong> IEnumerable<ulong>.GetEnumerator() => GetEnumerator();
+    public IEnumerator<ulong> GetEnumerator() => new Enumerator(this);
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    public struct Enumerator : ISkipEnumerator<ulong>
+    private class Enumerator : ISkipEnumerator<ulong>
     {
         private readonly PermuteBitsEnumerable _parent;
         private readonly long _total;
@@ -50,7 +48,7 @@ public sealed class PermuteBitsEnumerable : IEnumerable<ulong>
         private long _rank;
         private bool _started;
 
-        internal Enumerator(PermuteBitsEnumerable parent)
+        public Enumerator(PermuteBitsEnumerable parent)
         {
             _parent = parent;
             _total = parent.TotalCount;

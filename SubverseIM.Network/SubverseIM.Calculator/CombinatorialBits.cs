@@ -3,7 +3,7 @@ using System.Numerics;
 
 namespace SubverseIM.Calculator;
 
-public static class CombinatorialBits
+internal static class CombinatorialBits
 {
     // Precomputed Binomial Coefficients C(n, k) for 0 <= n, k <= 64
     private static readonly long[,] Binomial = BuildBinomialTable();
