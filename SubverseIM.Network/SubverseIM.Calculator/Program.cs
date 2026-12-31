@@ -35,7 +35,7 @@ Parallel.For(MIN_N, MAX_N + 1, N =>
                 );
         });
 
-        double P = totalPopCount / (double)(V.Length * N * (N - 1));
+        double P = totalPopCount / (double)((long)V.Length * N * (N - 1));
         WriteLine($"{N,3},{K,3},{P,7:F3}");
     });
 });
