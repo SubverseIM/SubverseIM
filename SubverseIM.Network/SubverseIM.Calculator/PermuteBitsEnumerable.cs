@@ -12,14 +12,14 @@ public sealed class PermuteBitsEnumerable : IEnumerable<ulong>
     private readonly ulong _allowedMask;
     private readonly int[]? _allowedBits;
 
-    public PermuteBitsEnumerable(int M, int K, ulong ident = 0UL)
+    public PermuteBitsEnumerable(int M, int K, ulong excludeBits = 0UL)
     {
         if (M < 0 || M > 64) throw new ArgumentOutOfRangeException(nameof(M));
         if (K < 0 || K > M) throw new ArgumentOutOfRangeException(nameof(K));
 
         _k = K;
         ulong domainMask = M == 64 ? ulong.MaxValue : (1UL << M) - 1UL;
-        _allowedMask = domainMask & ~ident;
+        _allowedMask = domainMask & ~excludeBits;
         _freeCount = BitOperations.PopCount(_allowedMask);
 
         // Only build index map if BMI2 hardware PDEP is unavailable
